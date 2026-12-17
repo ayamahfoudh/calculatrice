@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="image/Calculator.png">
+<style>
+  body { background: black; margin: 0; font-family: sans-serif; display: flex; justify-content: center; }
+  .calc { width: 320px; padding: 20px; margin-top: 40px; }
+  #ecran { width: 100%; height: 80px; background: black; color: white; border: none; font-size: 50px; text-align: right; outline: none; }
+  .row { display: flex; justify-content: space-between; margin-top: 12px; }
+  button { width: 68px; height: 68px; border-radius: 50%; border: none; font-size: 28px; cursor: pointer; }
+  .num { background: #1e1e1e; color: white; }
+  .op { background: #1e1e1e; color: #3b82f6; }
+  .red { background: #1e1e1e; color: #ff5c39; }
+  .egal { background: #1a73e8; color: white; }
+</style>
+</head>
+<body>
+
+<div class="calc">
+  <input type="text" id="ecran" placeholder="0" autocomplete="off" autofocus>
+
+  <div class="row">
+    <button class="red" onclick="mseh()">C</button>
+    <button class="op" onclick="pourcent()">%</button>
+    <button class="op" onclick="ktab('/')">÷</button>
+    <button class="op" onclick="msah()">⌫</button>
+  </div>
+  <div class="row">
+    <button class="num" onclick="ktab('7')">7</button>
+    <button class="num" onclick="ktab('8')">8</button>
+    <button class="num" onclick="ktab('9')">9</button>
+    <button class="op" onclick="ktab('*')">×</button>
+  </div>
+  <div class="row">
+    <button class="num" onclick="ktab('4')">4</button>
+    <button class="num" onclick="ktab('5')">5</button>
+    <button class="num" onclick="ktab('6')">6</button>
+    <button class="op" onclick="ktab('-')">−</button>
+  </div>
+  <div class="row">
+    <button class="num" onclick="ktab('1')">1</button>
+    <button class="num" onclick="ktab('2')">2</button>
+    <button class="num" onclick="ktab('3')">3</button>
+    <button class="op" onclick="ktab('+')">+</button>
+  </div>
+  <div class="row">
+    <button class="op" onclick="jdr()">√</button>
+    <button class="num" onclick="ktab('0')">0</button>
+    <button class="num" onclick="ktab('.')">,</button>
+    <button class="egal" onclick="hseb()">=</button>
+  </div>
+</div>
+
+<script>
+
+let ecran = document.getElementById("ecran");
+
+// Ecrire les nombres et les operations
+function ktab(x) {
+
+    if (ecran.value === "Erreur") {
+        ecran.value = "";
+    }
+
+    let dernier = ecran.value.slice(-1);
+
+    if (dernier === "+" || dernier === "-" ||
+        dernier === "*" || dernier === "/" ||
+        dernier === "%") {
+
+        if (x === "+" || x === "-" ||
+            x === "*" || x === "/" || x === "%") {
+            ecran.value = ecran.value.slice(0, -1);
+        }
+    }
+
+    if (ecran.value === "" &&
+        (x === "+" || x === "*" || x === "/" || x === "%")) {
+        return;
+    }
+
+    ecran.value = ecran.value + x;
+    ecran.focus();
+}
+
+// Effacer tout
+function mseh() {
+    ecran.value = "";
+    ecran.focus();
+}
+
+// Effacer le dernier chiffre
+function msah() {
+    ecran.value = ecran.value.slice(0, -1);
+    ecran.focus();
+}
+
+// Calculer le resultat
+function hseb() {
+    try {
+        ecran.value = eval(ecran.value.replace(/%/g, "/100"));
+    } catch(e) {
+        ecran.value = "Erreur";
+    }
+    ecran.focus();
+}
+
+// Racine carree
+function jdr() {
+    try {
+        let n = eval(ecran.value);
+        ecran.value = Math.sqrt(n);
+    } catch(e) {
+        ecran.value = "Erreur";
+    }
+    ecran.focus();
+}
+
+// Pourcentage
+function pourcent() {
+    if (ecran.value === "") return;
+
+    let n = eval(ecran.value);
+    ecran.value = n / 100;
+    ecran.focus();
+}
+
+// Verifier les caracteres
+function nqi() {
+    let texte = ecran.value;
+    let resultat = "";
+
+    for (let i = 0; i < texte.length; i++) {
+        let c = texte[i];
+
+        if ((c >= "0" && c <= "9") ||
+            c === "+" || c === "-" ||
+            c === "*" || c === "/" ||
+            c === "%" || c === ".") {
+
+            resultat = resultat + c;
+        }
+    }
+
+    ecran.value = resultat;
+}
+
+// Controler le clavier
+ecran.addEventListener("input", nqi);
+
+ecran.addEventListener("keydown", function(e) {
+
+    if (e.key === "Enter") {
+        e.preventDefault();
+        hseb();
+    }
+
+    if (e.key === "Backspace") {
+        msah();
+    }
+
+    if (e.key === "%") {
+        e.preventDefault();
+        pourcent();
+    }
+});
+
+</script>
+
+</body>
+</html>
